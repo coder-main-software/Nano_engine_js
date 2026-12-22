@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nano 在线展厅</title>
+<style>
+  html,body{margin:0;height:100%;background:#0e1210;color:#e6ece6;font:14px/1.5 system-ui,sans-serif;overflow:hidden}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .panel{position:fixed;background:rgba(14,18,16,.78);border:1px solid #2c372f;border-radius:10px;padding:10px 14px;backdrop-filter:blur(6px)}
+  #status{top:12px;left:12px;max-width:60vw}#status[data-error="1"]{color:#ff9d8a;border-color:#6a3b33}
+  #hud{top:12px;right:12px}
+  #info{right:12px;bottom:12px;width:min(340px,86vw)}#info h2{margin:0 0 4px;font-size:17px}#info p{margin:0 0 10px;color:#b9c6bb}
+  button{font:inherit;color:inherit;background:#27412f;border:1px solid #3b6a49;border-radius:8px;padding:6px 14px;cursor:pointer}button:hover{background:#2f5139}
+  #chat{left:12px;bottom:12px;width:min(360px,86vw)}#chatlog{height:120px;overflow:auto;margin-bottom:8px;word-break:break-word}
+  #chatinput{width:100%;box-sizing:border-box;background:#0b0f0d;color:inherit;border:1px solid #2c372f;border-radius:8px;padding:6px 10px;font:inherit}
+  #login{top:50%;left:50%;transform:translate(-50%,-50%);width:min(320px,88vw)}#login input{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:7px 10px;background:#0b0f0d;color:inherit;border:1px solid #2c372f;border-radius:8px;font:inherit}
+  #login .row{display:flex;gap:8px}#login .msg{min-height:1.4em;color:#ff9d8a;margin:6px 0 0}
+  [hidden]{display:none!important}
+</style></head><body>
+<canvas id="c" tabindex="0"></canvas>
+<div id="status" class="panel" hidden></div>
+<div id="hud" class="panel" hidden>在线访客 <b id="visitors">1</b>　<small>WASD/方向键移动 · F 收藏</small></div>
+<aside id="info" class="panel" hidden><h2 id="title"></h2><p id="desc"></p><button id="fav" type="button">☆ 收藏</button></aside>
+<section id="chat" class="panel" hidden><div id="chatlog"></div><input id="chatinput" maxlength="200" placeholder="按回车发送（最多 200 字）" autocomplete="off"></section>
+<form id="login" class="panel" autocomplete="on">
+  <h2 style="margin:0 0 10px;font-size:17px">进入展厅</h2>
+  <input id="u" name="username" placeholder="用户名（3-24 位字母数字下划线）" autocomplete="username">
+  <input id="p" name="password" type="password" placeholder="密码（至少 8 位）" autocomplete="current-password">
+  <div class="row"><button id="doLogin" type="submit">登录</button><button id="doReg" type="button">注册</button><button id="guest" type="button">游客进入</button></div>
+  <div class="msg" id="msg" role="alert"></div>
+</form>
+<!-- 顺序别乱：引擎，联机那几个，最后是展厅自己的。发布时 nano-publish 会补上哈希名和 SRI -->
+<script src="nanoengine_min.js"></script>
+<script src="nano-net.js"></script><script src="nano-pace.js"></script><script src="nano-collide.js"></script>
+<script src="nano-sync.js"></script><script src="nano-assets.js"></script>
+<script src="exhibit-core.js"></script><script src="exhibit.js"></script>
+<script src="exhibit-boot.js"></script>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8"><title>Nano Studio · 联网演示</title>
+<style>html,body{margin:0;height:100%}</style>
+<!-- 本地开发用的页面。正式发布跑 nano-publish，会带上 SRI 和哈希文件名（见 README）
+     脚本顺序：引擎、nano-net、nano-pace、nano-collide、nano-sync、load.js。nanoengine_min.js 放这个目录 -->
+<script src="nanoengine_min.js"></script>
+<script src="nano-net.js"></script>
+<script src="nano-pace.js"></script>
+<script src="nano-collide.js"></script>
+<script src="nano-sync.js"></script>
+<script src="load.js"></script>
+<script>
+  // 页面和 /ws 是同一个服务器给的。多开几个标签页，WASD 或方向键挪自己的方块，别的页面里能看到（插值过，挺顺滑）
+  // 刷新或断网会自动连回原位置；检查器里改物体位置会同步给别人，布局也能导出导入 (=^･ω･^=)
+  const wsURL = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
+  let studio;
+  createNanoStudio({
+    net: { url: wsURL, reconnect: true },
+    pace: { targetFps: 60 },
+    sync: {
+      room: "lobby", tickRate: 30, speed: 6, bounds: 100,   // 这几个数要和服务器 RoomConfig 一样
+      // world: new NANO.Collide.World([[[5,-5,-50],[6,5,50]]], 4),  // 服务器开了 -demo-walls 就把这行打开，几何要一致
+      factory: (id, isSelf) => {                              // 来了新实体，给它建个节点
+        const N = window.NANO;
+        const m = new N.Mesh(N.createCube(1, 1, 1), new N.PBRMaterial({ albedo: isSelf ? 0x4aa3ff : 0xe7a45e, roughness: 0.4 }));
+        m.castShadow = true; studio.scene.add(m); return m;
+      },
+      removeNode: n => n.parent && n.parent.remove(n)
+    }
+  }).then(s => studio = s);
+</script>
